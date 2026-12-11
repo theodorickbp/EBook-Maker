@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BukuKita AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-view="chat">
+  <header>
+    <strong class="brand"><span class="logo" aria-hidden="true"></span>BukuKita</strong>
+    <select id="bookList" aria-label="Pilih buku"></select>
+    <button id="newBook">+ Buku baru</button>
+    <button id="deleteBook">Hapus buku</button>
+    <span id="status" role="status"></span>
+    <span class="spacer"></span>
+    <div class="export" role="group" aria-label="Unduh ebook"><span>Unduh</span>
+    <button data-export="pdf">PDF</button>
+    <button data-export="epub">EPUB</button>
+    <button data-export="docx">DOCX</button>
+    <button data-export="md">MD</button>
+    </div>
+    <button id="openSettings">Pengaturan</button>
+  </header>
+
+  <main>
+    <section id="chat">
+      <h2 class="panel-title">Asisten AI</h2>
+      <div id="messages"></div>
+      <form id="chatForm">
+        <textarea id="chatInput" rows="3" placeholder="Contoh: Buatkan ebook tentang budidaya lele untuk pemula, 6 bab, gaya santai"></textarea>
+        <div class="row">
+          <button type="button" id="stop" hidden>Berhenti</button>
+          <button class="primary" id="sendBtn">Kirim</button>
+        </div>
+      </form>
+    </section>
+
+    <aside id="outline">
+      <h2 class="panel-title">Susunan buku</h2>
+      <button class="item" id="coverTab">Sampul &amp; info</button>
+      <ol id="chapterList"></ol>
+      <button id="addChapter">+ Tambah bab</button>
+    </aside>
+
+    <section id="editor">
+      <div id="coverView">
+        <canvas id="cover" width="800" height="1200"></canvas>
+        <div class="fields">
+          <label>Judul<input data-meta="title"></label>
+          <label>Subjudul<input data-meta="subtitle"></label>
+          <label>Penulis<input data-meta="author"></label>
+          <label>Bahasa<input data-meta="language"></label>
+          <label>Pembaca sasaran<input data-meta="audience"></label>
+          <label>Gaya bahasa<input data-meta="tone"></label>
+          <label>Warna sampul<input data-meta="color" type="color"></label>
+        </div>
+      </div>
+      <div id="chapterView" hidden>
+        <input id="chTitle" aria-label="Judul bab" placeholder="Judul bab">
+        <input id="chSummary" aria-label="Ringkasan bab" placeholder="Ringkasan isi bab (dipakai AI saat menulis)">
+        <div class="row tools">
+          <button class="primary" id="writeBtn">Tulis dengan AI</button>
+          <button data-revise="Buat lebih ringkas">Ringkas</button>
+          <button data-revise="Perpanjang dengan penjelasan dan contoh">Perpanjang</button>
+          <button data-revise="Buat bahasanya lebih santai">Santai</button>
+          <button data-revise="Perbaiki ejaan dan tata bahasa tanpa mengubah isi">Perbaiki ejaan</button>
+          <button id="undo">Kembalikan versi lama</button>
+          <button id="previewBtn">Pratinjau</button>
+          <button id="up" title="Naikkan bab">↑</button>
+          <button id="down" title="Turunkan bab">↓</button>
+          <button id="removeChapter">Hapus bab</button>
+        </div>
+        <textarea id="chContent" aria-label="Isi bab" placeholder="Tulis sendiri di sini, atau minta AI."></textarea>
+        <article id="preview" hidden></article>
+        <small id="count"></small>
+      </div>
+    </section>
+  </main>
+
+  <nav id="tabs" aria-label="Pindah panel">
+    <button data-tab="chat" aria-pressed="true">Chat AI</button>
+    <button data-tab="outline" aria-pressed="false">Daftar isi</button>
+    <button data-tab="editor" aria-pressed="false">Editor</button>
+  </nav>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Pengaturan API</h2>
+      <p>1. Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> dan login akun Google.<br>
+         2. Klik <b>Create API key</b>, lalu salin.<br>3. Tempel di bawah, klik Simpan.</p>
+      <label>API key<input id="apiKey" type="password" autocomplete="off"></label>
+      <label>Model<input id="model"></label>
+      <div class="row">
+        <button value="cancel">Batal</button>
+        <button value="save" class="primary">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="print"></div>
+  <script src="/md.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
