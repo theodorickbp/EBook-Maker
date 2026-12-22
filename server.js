@@ -45,6 +45,7 @@ const STATIC = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/md.js': ['md.js', 'text/javascript; charset=utf-8'],
+  '/ui.js': ['ui.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
 };
 
@@ -71,6 +72,18 @@ async function handle(req, res) {
     const { apiKey, model } = await readBody(req);
     const old = readJSON(CONFIG, {});
     writeJSON(CONFIG, { apiKey: apiKey?.trim() || old.apiKey || '', model: model?.trim() || old.model });
+    return send(res, 200, { ok: true });
+  }
+
+  if (route === 'DELETE /api/config') {
+    const old = readJSON(CONFIG, {});
+    writeJSON(CONFIG, { model: old.model });
+    return send(res, 200, { ok: true });
+  }
+  if (route === 'DELETE /api/data') { // hapus semua buku dan pengaturan
+    fs.rmSync(BOOKS, { recursive: true, force: true });
+    fs.mkdirSync(BOOKS, { recursive: true });
+    fs.rmSync(CONFIG, { force: true });
     return send(res, 200, { ok: true });
   }
 

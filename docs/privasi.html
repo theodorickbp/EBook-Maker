@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Kebijakan privasi · BukuKita</title>
+<meta name="description" content="Data apa yang diproses BukuKita, ke mana data itu pergi, dan cara menghapusnya.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi halaman</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="./"><span class="logo" aria-hidden="true"></span>BukuKita</a>
+  <nav aria-label="Menu utama"><a href="./#cara-kerja">Cara kerja</a><a href="./#data-kamu">Data kamu</a><a href="./#batasan">Batasan</a></nav>
+  <a class="btn" href="app/">Buka aplikasi</a>
+</div></header>
+<main id="isi" class="wrap"><article class="doc">
+<h1>Kebijakan privasi</h1>
+<p class="meta">Terakhir diperbarui: 21 Desember 2026</p>
+<p>Singkatnya: bukumu tinggal di browsermu, teks yang kamu minta diproses AI dikirim ke Google, dan kamu bisa menghapus semuanya kapan saja.</p>
+
+<h2>Siapa kami</h2>
+<p>BukuKita dikelola oleh pemilik repositori <a href="https://github.com/theodorickbp/EBook-Maker">theodorickbp/EBook-Maker</a>. Untuk pertanyaan atau permintaan terkait data, buka <a href="https://github.com/theodorickbp/EBook-Maker/issues">Issue di GitHub</a>. Jangan menulis data pribadi di Issue karena bersifat publik. Kami akan menyediakan jalur lain jika perlu.</p>
+
+<h2>Data yang diproses</h2>
+<div class="table"><table>
+<thead><tr><th>Data</th><th>Tujuan</th><th>Disimpan di mana</th><th>Sampai kapan</th></tr></thead>
+<tbody>
+<tr><td>Isi bukumu: judul, bab, riwayat chat</td><td>Menyimpan pekerjaanmu</td><td>Browsermu (localStorage)</td><td>Sampai kamu menghapusnya</td></tr>
+<tr><td>Teks yang dikirim ke AI: pesan chat terbaru, keadaan buku, instruksi</td><td>Menghasilkan balasan dan tulisan</td><td>Dikirim dari browsermu langsung ke Google Gemini API. Tidak melewati server kami.</td><td>Sesuai kebijakan Google</td></tr>
+<tr><td>API key Gemini milikmu</td><td>Memanggil Gemini API</td><td>Browsermu. Sementara (sessionStorage) atau diingat (localStorage) hanya jika kamu mengizinkan.</td><td>Sementara: sampai tab ditutup. Diingat: sampai kamu menghapusnya.</td></tr>
+<tr><td>Pilihan penyimpanan</td><td>Mencatat izin atau penolakanmu</td><td>Browsermu (localStorage)</td><td>Sampai kamu menghapusnya</td></tr>
+<tr><td>Alamat IP dan data teknis kunjungan</td><td>Dicatat penyedia hosting saat halaman dibuka</td><td>GitHub Pages (hosting)</td><td>Sesuai kebijakan GitHub</td></tr>
+</tbody></table></div>
+<p>Kami hanya memproses data yang diperlukan agar aplikasi berfungsi. Kami tidak meminta nama, email, atau nomor telepon.</p>
+
+<h2>Pihak ketiga</h2>
+<ul>
+<li><strong>Google (Gemini API).</strong> Menerima teks dan API key yang kamu kirim lewat aplikasi. Lihat <a href="https://ai.google.dev/gemini-api/terms">ketentuan Gemini API</a>. Berdasarkan halaman harga Gemini API yang kami baca pada November 2026, konten di paket gratis dapat dipakai Google untuk meningkatkan produknya. Cek ulang ketentuan terbaru sebelum memasukkan data sensitif.</li>
+<li><strong>GitHub (hosting).</strong> Lihat <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">pernyataan privasi GitHub</a>.</li>
+</ul>
+<h2>Hasil pemeriksaan pihak ketiga</h2>
+<p>Pada tanggal di atas, kode aplikasi tidak memuat SDK, analitik, iklan, pelacak, atau font dari pihak luar. Satu-satunya permintaan jaringan yang dibuat aplikasi ke luar situs ini adalah ke <code>generativelanguage.googleapis.com</code> (Google), dan kebijakan keamanan konten (CSP) pada halaman aplikasi membatasi koneksi hanya ke alamat itu.</p>
+
+<h2>Hakmu dan cara menghapus data</h2>
+<ul>
+<li><strong>Hapus satu buku:</strong> menu titik tiga di pojok kanan atas, lalu Hapus buku ini.</li>
+<li><strong>Hapus API key:</strong> Pengaturan, lalu Hapus API key.</li>
+<li><strong>Hapus semuanya:</strong> menu titik tiga atau Pengaturan, lalu Hapus semua data. Buku, key, dan pilihanmu dihapus dari browser ini.</li>
+<li>Data yang sudah dikirim ke Google atau tercatat di GitHub tidak bisa kami hapus. Hubungi mereka langsung.</li>
+<li>Kamu juga punya hak sesuai hukum yang berlaku, termasuk UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi, misalnya meminta akses atau penghapusan data. Karena kami tidak menyimpan data pribadimu di server, sebagian besar hak itu bisa kamu jalankan sendiri lewat tombol di atas.</li>
+</ul>
+
+<h2>Anak-anak</h2>
+<p>BukuKita tidak ditujukan untuk anak di bawah 18 tahun tanpa pendampingan orang tua atau wali.</p>
+
+<h2>Keamanan</h2>
+<p>API key adalah milikmu. Jangan membagikannya dan jangan menyimpannya di komputer umum atau pinjaman. Biarkan pilihan "Ingat API key" tetap mati di perangkat bersama.</p>
+
+<h2>Perubahan</h2>
+<p>Jika kebijakan ini berubah, tanggal di atas ikut diperbarui. Riwayat perubahan terlihat di repositori GitHub.</p>
+</article></main><footer><div class="wrap">
+  <span>BukuKita, proyek terbuka. Kode di <a href="https://github.com/theodorickbp/EBook-Maker">GitHub</a>.</span>
+  <nav aria-label="Informasi hukum"><a href="privasi.html">Kebijakan privasi</a><a href="ketentuan.html">Ketentuan layanan</a><a href="cookie.html">Kebijakan cookie</a><a href="app/#cookie">Atur pilihan penyimpanan</a></nav>
+</div></footer>
+</body>
+</html>

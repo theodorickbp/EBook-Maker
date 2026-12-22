@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>BukuKita: buat ebook dengan bantuan AI</title>
+<meta name="description" content="Ceritakan ebook yang kamu mau lewat chat. AI menyusun daftar isi dan menulis per bab, lalu kamu sunting dan unduh sebagai PDF, EPUB, atau DOCX.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi halaman</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="./"><span class="logo" aria-hidden="true"></span>BukuKita</a>
+  <nav aria-label="Menu utama"><a href="./#cara-kerja">Cara kerja</a><a href="./#data-kamu">Data kamu</a><a href="./#batasan">Batasan</a></nav>
+  <a class="btn" href="app/">Buka aplikasi</a>
+</div></header>
+<main id="isi">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1><span class="line l0"><span>Bilang saja</span></span><span class="line l1"><span>ebook yang</span></span><span class="line l2"><span>kamu mau.</span></span></h1>
+    <p class="lead">BukuKita adalah editor ebook dengan asisten AI. Kamu bercerita lewat chat, AI menyusun daftar isi dan menulis per bab. Setelah itu kamu sunting sendiri dan unduh.</p>
+    <div class="cta"><a class="btn" href="app/">Buka aplikasi</a><a class="btn ghost" href="#cara-kerja">Lihat cara kerjanya</a></div>
+  </div>
+  <div class="demo" role="img" aria-label="Contoh ilustrasi: pengguna meminta ebook resep anak kos lima bab, lalu asisten membalas dengan daftar isi lima bab.">
+    <p class="cap" aria-hidden="true">Ilustrasi contoh</p>
+    <div class="bubble me" aria-hidden="true">Ebook resep masakan anak kos, 5 bab, gaya santai</div>
+    <div class="bubble" aria-hidden="true">Daftar isinya sudah kubuat. Cocok?</div>
+    <div class="demo-book" aria-hidden="true">
+      <div class="cover">Resep Anak Kos</div>
+      <ol><li>Belanja hemat</li><li>Alat dapur seadanya</li><li>Menu sarapan</li><li>Menu makan malam</li><li>Menyimpan sisa makanan</li></ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="cara-kerja"><div class="wrap">
+  <h2>Cara kerja</h2>
+  <ol class="steps">
+    <li><strong>Ceritakan bukunya.</strong> Tulis topik, pembaca, dan gaya bahasa di chat. AI membuat judul dan daftar isi.</li>
+    <li><strong>Periksa daftar isi.</strong> Minta ubah lewat chat, atau atur bab sendiri: tambah, hapus, naikkan, turunkan.</li>
+    <li><strong>Minta AI menulis.</strong> Satu bab atau semuanya sekaligus. Tulisan muncul bertahap, dan kamu bisa menghentikannya.</li>
+    <li><strong>Sunting dan unduh.</strong> Edit langsung di halaman, atur sampul, lalu unduh.</li>
+  </ol>
+</div></section>
+
+<section class="block alt" id="fitur"><div class="wrap">
+  <h2>Detail aplikasi</h2>
+  <div class="cols">
+    <div><h3>Menulis</h3><ul class="plain"><li>Chat dengan asisten dalam bahasa sehari-hari</li><li>Penulisan per bab, dengan akhir bab sebelumnya sebagai konteks</li><li>Revisi: ringkas, perpanjang, bahasa lebih santai, perbaiki ejaan</li><li>Kembalikan ke versi bab sebelumnya (satu langkah)</li></ul></div>
+    <div><h3>Mengatur</h3><ul class="plain"><li>Sampul dengan judul, subjudul, penulis, dan warna</li><li>Beberapa buku dalam satu browser</li><li>Simpan otomatis di browser</li><li>Bisa dipakai di HP maupun laptop</li></ul></div>
+    <div><h3>Mengunduh</h3><ul class="plain"><li>PDF, lewat dialog cetak browser (pilih Save as PDF)</li><li>EPUB dan DOCX</li><li>Markdown (.md)</li></ul></div>
+  </div>
+</div></section>
+
+<section class="block" id="syarat"><div class="wrap">
+  <h2>Yang perlu kamu siapkan</h2>
+  <p>Aplikasi ini memakai Gemini API milik Google, jadi kamu perlu <strong>API key</strong> sendiri. Key dibuat gratis di <a href="https://aistudio.google.com/apikey">Google AI Studio</a>. Paket gratis Google punya batas pemakaian per menit dan per hari, dan batasnya bisa berubah. Cek angka terbaru di AI Studio.</p>
+  <p class="note">BukuKita sendiri tidak memungut biaya. Biaya hanya bisa muncul kalau kamu mengaktifkan penagihan di akun Google-mu.</p>
+</div></section>
+
+<section class="block alt" id="data-kamu"><div class="wrap">
+  <h2>Data kamu</h2>
+  <ul class="plain">
+    <li>Bukumu tersimpan <strong>di browsermu</strong>. BukuKita tidak punya server yang menyimpan buku, dan tidak ada akun.</li>
+    <li>Teks yang kamu kirim lewat chat dan penulisan <strong>dikirim langsung ke Google Gemini API</strong> untuk diproses. Di paket gratis, Google dapat memakai data itu untuk meningkatkan produknya. Jangan memasukkan data rahasia.</li>
+    <li>API key hanya diingat kalau kamu mengizinkan. Bawaannya, key hilang saat tab ditutup.</li>
+    <li>Tidak ada iklan, pelacak, atau analitik di aplikasi ini.</li>
+    <li>Satu tombol <strong>Hapus semua data</strong> menghapus buku, key, dan pilihanmu dari browser.</li>
+  </ul>
+  <p class="gap"><a href="privasi.html">Baca kebijakan privasi lengkap</a></p>
+</div></section>
+
+<section class="block" id="batasan"><div class="wrap">
+  <h2>Batasan yang perlu kamu tahu</h2>
+  <ul class="plain">
+    <li>Tulisan AI bisa keliru atau mengarang fakta. Baca ulang sebelum menerbitkan.</li>
+    <li>Kamu bertanggung jawab atas isi buku dan penggunaannya, termasuk soal hak cipta.</li>
+    <li>Buku tidak tersinkron antar perangkat. Unduh hasilnya kalau penting, karena menghapus data browser juga menghapus bukumu.</li>
+    <li>Ini versi awal. Fitur seperti gambar AI dan kolaborasi belum ada.</li>
+  </ul>
+  <div class="cta gap2"><a class="btn" href="app/">Buka aplikasi</a></div>
+</div></section>
+</main><footer><div class="wrap">
+  <span>BukuKita, proyek terbuka. Kode di <a href="https://github.com/theodorickbp/EBook-Maker">GitHub</a>.</span>
+  <nav aria-label="Informasi hukum"><a href="privasi.html">Kebijakan privasi</a><a href="ketentuan.html">Ketentuan layanan</a><a href="cookie.html">Kebijakan cookie</a><a href="app/#cookie">Atur pilihan penyimpanan</a></nav>
+</div></footer>
+</body>
+</html>

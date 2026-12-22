@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https://generativelanguage.googleapis.com; base-uri 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BukuKita: pembuat ebook dengan AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-view="chat" data-pages>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></g></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-shorten" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h5"/></symbol>
+    <symbol id="i-lengthen" viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h13"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/></symbol>
+    <symbol id="i-spell" viewBox="0 0 24 24"><path d="M3 17l4-10 4 10M4.6 13h4.8M14 15l3 3 5-6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5zM9 10h.01M8 15h.01M14 15h.01M12 12h.01"/></symbol>
+  </svg>
+
+  <a class="skip" href="#editor">Lewati ke editor</a>
+
+  <div id="consent" role="region" aria-label="Pilihan penyimpanan data" data-site>
+    <p><strong>Pilihan penyimpanan.</strong> BukuKita tidak memakai cookie iklan atau pelacak. Bukumu disimpan di browser ini. API key hanya diingat kalau kamu mengizinkan. <a href="../cookie.html">Kebijakan cookie</a></p>
+    <div class="row">
+      <button type="button" id="consentNecessary">Hanya yang perlu</button>
+      <button type="button" id="consentAll">Ingat API key juga</button>
+      <button type="button" id="consentManage">Atur pilihan</button>
+    </div>
+  </div>
+
+  <header>
+    <strong class="brand"><span class="logo" aria-hidden="true"></span>BukuKita</strong>
+    <label class="sr-only" for="bookList">Pilih buku</label>
+    <select id="bookList"></select>
+    <button class="icon" id="newBook" data-tip="Buku baru" aria-label="Buku baru"><svg class="i"><use href="#i-plus"/></svg></button>
+    <span id="status" role="status"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span id="statusText"></span></span>
+    <span class="spacer"></span>
+
+    <div class="menu-wrap">
+      <button class="icon" id="exportBtn" data-tip="Ekspor" aria-label="Ekspor" aria-haspopup="menu" aria-expanded="false" aria-controls="exportMenu"><svg class="i"><use href="#i-download"/></svg></button>
+      <div class="menu" id="exportMenu" role="menu" aria-label="Ekspor">
+        <button role="menuitem" data-export="pdf"><svg class="i"><use href="#i-file"/></svg>Ekspor PDF</button>
+        <button role="menuitem" data-export="epub"><svg class="i"><use href="#i-file"/></svg>Ekspor EPUB</button>
+        <button role="menuitem" data-export="docx"><svg class="i"><use href="#i-file"/></svg>Ekspor DOCX</button>
+        <button role="menuitem" data-export="md"><svg class="i"><use href="#i-file"/></svg>Ekspor Markdown</button>
+      </div>
+    </div>
+
+    <button class="icon" id="openSettings" data-tip="Pengaturan" aria-label="Pengaturan"><svg class="i"><use href="#i-settings"/></svg></button>
+
+    <div class="menu-wrap">
+      <button class="icon" id="moreBtn" data-tip="Menu lainnya" aria-label="Menu lainnya" aria-haspopup="menu" aria-expanded="false" aria-controls="moreMenu"><svg class="i"><use href="#i-more"/></svg></button>
+      <div class="menu" id="moreMenu" role="menu" aria-label="Menu lainnya">
+        <button role="menuitem" class="danger" id="deleteBook"><svg class="i"><use href="#i-trash"/></svg>Hapus buku ini</button>
+        <button role="menuitem" class="danger" id="deleteAllMenu"><svg class="i"><use href="#i-trash"/></svg>Hapus semua data</button>
+        <div role="separator" data-site></div>
+        <a role="menuitem" href="../" data-site><svg class="i"><use href="#i-home"/></svg>Tentang BukuKita</a>
+        <a role="menuitem" href="../privasi.html" data-site><svg class="i"><use href="#i-shield"/></svg>Kebijakan privasi</a>
+        <a role="menuitem" href="../ketentuan.html" data-site><svg class="i"><use href="#i-file"/></svg>Ketentuan layanan</a>
+        <a role="menuitem" href="../cookie.html" data-site><svg class="i"><use href="#i-cookie"/></svg>Kebijakan cookie</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="chat" aria-label="Chat dengan asisten AI">
+      <h2 class="panel-title">Asisten AI</h2>
+      <div id="messages" aria-live="polite"></div>
+      <form id="chatForm">
+        <label class="sr-only" for="chatInput">Pesan untuk asisten</label>
+        <textarea id="chatInput" rows="3" placeholder="Contoh: Buatkan ebook tentang budidaya lele untuk pemula, 6 bab, gaya santai"></textarea>
+        <div class="row">
+          <button type="button" class="icon" id="stop" hidden data-tip="Berhenti" aria-label="Berhenti"><svg class="i"><use href="#i-stop"/></svg></button>
+          <button class="icon primary" id="sendBtn" data-tip="Kirim (Enter)" aria-label="Kirim"><svg class="i"><use href="#i-send"/></svg></button>
+        </div>
+      </form>
+    </section>
+
+    <aside id="outline" aria-label="Susunan buku">
+      <h2 class="panel-title">Susunan buku</h2>
+      <button class="item" id="coverTab">Sampul &amp; info</button>
+      <ol id="chapterList"></ol>
+      <button class="icon add" id="addChapter" data-tip="Tambah bab" aria-label="Tambah bab"><svg class="i"><use href="#i-plus"/></svg></button>
+    </aside>
+
+    <section id="editor" aria-label="Editor" tabindex="-1">
+      <div id="coverView">
+        <canvas id="cover" width="800" height="1200" role="img" aria-label="Pratinjau sampul"></canvas>
+        <div class="fields">
+          <label>Judul<input data-meta="title"></label>
+          <label>Subjudul<input data-meta="subtitle"></label>
+          <label>Penulis<input data-meta="author"></label>
+          <label>Bahasa<input data-meta="language"></label>
+          <label>Pembaca sasaran<input data-meta="audience"></label>
+          <label>Gaya bahasa<input data-meta="tone"></label>
+          <label>Warna sampul<input data-meta="color" type="color"></label>
+        </div>
+      </div>
+      <div id="chapterView" hidden>
+        <label class="sr-only" for="chTitle">Judul bab</label>
+        <input id="chTitle" placeholder="Judul bab">
+        <label class="sr-only" for="chSummary">Ringkasan bab</label>
+        <input id="chSummary" placeholder="Ringkasan isi bab (dipakai AI saat menulis)">
+        <div class="tools">
+          <button class="icon primary" id="writeBtn" data-tip="Tulis dengan AI" aria-label="Tulis dengan AI"><svg class="i"><use href="#i-sparkle"/></svg></button>
+          <button class="icon" id="previewBtn" data-mode="view" data-tip="Pratinjau" aria-label="Pratinjau">
+            <span class="swap"><svg class="i"><use href="#i-eye"/></svg><svg class="i"><use href="#i-pencil"/></svg></span>
+          </button>
+          <button class="icon danger" id="removeChapter" data-tip="Hapus bab" aria-label="Hapus bab"><svg class="i"><use href="#i-trash"/></svg></button>
+          <span class="spacer"></span>
+          <div class="menu-wrap">
+            <button class="icon" id="chapterMore" data-tip="Aksi lainnya" aria-label="Aksi lainnya" aria-haspopup="menu" aria-expanded="false" aria-controls="chapterMenu"><svg class="i"><use href="#i-more"/></svg></button>
+            <div class="menu" id="chapterMenu" role="menu" aria-label="Aksi lainnya untuk bab">
+              <button role="menuitem" data-revise="Buat lebih ringkas"><svg class="i"><use href="#i-shorten"/></svg>Ringkas</button>
+              <button role="menuitem" data-revise="Perpanjang dengan penjelasan dan contoh"><svg class="i"><use href="#i-lengthen"/></svg>Perpanjang</button>
+              <button role="menuitem" data-revise="Buat bahasanya lebih santai"><svg class="i"><use href="#i-smile"/></svg>Bahasa lebih santai</button>
+              <button role="menuitem" data-revise="Perbaiki ejaan dan tata bahasa tanpa mengubah isi"><svg class="i"><use href="#i-spell"/></svg>Perbaiki ejaan</button>
+              <button role="menuitem" id="undo"><svg class="i"><use href="#i-undo"/></svg>Kembalikan versi lama</button>
+              <button role="menuitem" id="up"><svg class="i"><use href="#i-up"/></svg>Naikkan bab</button>
+              <button role="menuitem" id="down"><svg class="i"><use href="#i-down"/></svg>Turunkan bab</button>
+            </div>
+          </div>
+        </div>
+        <label class="sr-only" for="chContent">Isi bab</label>
+        <textarea id="chContent" placeholder="Tulis sendiri di sini, atau minta AI."></textarea>
+        <article id="preview" hidden></article>
+        <small id="count"></small>
+      </div>
+    </section>
+  </main>
+
+  <nav id="tabs" aria-label="Pindah panel">
+    <button data-tab="chat" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Chat AI</button>
+    <button data-tab="outline" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Daftar isi</button>
+    <button data-tab="editor" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>Editor</button>
+  </nav>
+
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <form method="dialog">
+      <div class="dlg-head">
+        <h2 id="settingsTitle">Pengaturan</h2>
+        <button type="button" class="icon" id="closeSettings" data-tip="Tutup" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <section>
+        <h3>API Gemini</h3>
+        <p class="note">Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, login, klik <b>Create API key</b>, salin, lalu tempel di bawah.</p>
+        <label>API key<input id="apiKey" type="password" autocomplete="off"></label>
+        <label>Model<input id="model"></label>
+      </section>
+      <section data-site>
+        <h3>Penyimpanan</h3>
+        <label class="switch-row" for="rememberKey">
+          <span><b>Ingat API key di perangkat ini</b><small>Mati (bawaan): key hilang saat tab ditutup. Buku tetap tersimpan di browser.</small></span>
+          <input type="checkbox" role="switch" id="rememberKey" class="switch">
+        </label>
+        <button type="button" id="forgetKey">Hapus API key</button>
+      </section>
+      <section>
+        <h3>Data kamu</h3>
+        <p class="note">Menghapus semua buku, API key, dan pilihan penyimpanan dari browser ini. Tidak bisa dibatalkan.</p>
+        <button type="button" class="danger-btn" id="deleteAll">Hapus semua data</button>
+        <p class="note" data-site><a href="../privasi.html">Kebijakan privasi</a> · <a href="../ketentuan.html">Ketentuan</a> · <a href="../cookie.html">Cookie</a></p>
+      </section>
+      <div class="row">
+        <button value="save" class="primary">Simpan</button>
+        <button value="cancel">Batal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="print"></div>
+  <script src="md.js"></script>
+  <script src="local.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
