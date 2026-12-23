@@ -133,5 +133,53 @@
     },
   };
 
+  // ---------- Pembatas panel: geser kiri/kanan untuk mengubah lebar ----------
+  const main = $('main');
+  const MIN = { chat: 240, outline: 170 }, EDITOR_MIN = 360, SPLIT = 8 * 2;
+  const read = () => { try { return JSON.parse(localStorage.getItem('bk_layout')) || {}; } catch { return {}; } };
+  const width = name => parseFloat(getComputedStyle(main).getPropertyValue('--w-' + name));
+  function setWidth(name, px) {
+    const other = name === 'chat' ? 'outline' : 'chat';
+    const max = main.clientWidth - SPLIT - EDITOR_MIN - width(other);
+    const v = Math.round(Math.max(MIN[name], Math.min(px, Math.max(MIN[name], max))));
+    main.style.setProperty('--w-' + name, v + 'px');
+    return v;
+  }
+  function save() { try { localStorage.setItem('bk_layout', JSON.stringify({ chat: width('chat'), outline: width('outline') })); } catch {} }
+  document.querySelectorAll('.splitter').forEach(sp => {
+    const name = sp.dataset.split, panel = $('#' + name);
+    sp.setAttribute('aria-valuemin', MIN[name]);
+    const sync = () => sp.setAttribute('aria-valuenow', Math.round(width(name)));
+    sp.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      sp.setPointerCapture(e.pointerId);
+      const startX = e.clientX, startW = panel.getBoundingClientRect().width;
+      sp.classList.add('drag'); document.body.classList.add('dragging');
+      const move = ev => { setWidth(name, startW + ev.clientX - startX); sync(); };
+      const end = () => {
+        sp.classList.remove('drag'); document.body.classList.remove('dragging');
+        sp.removeEventListener('pointermove', move); sp.removeEventListener('pointerup', end); sp.removeEventListener('pointercancel', end);
+        save();
+      };
+      sp.addEventListener('pointermove', move); sp.addEventListener('pointerup', end); sp.addEventListener('pointercancel', end);
+    });
+    sp.addEventListener('dblclick', () => { main.style.removeProperty('--w-' + name); sync(); save(); }); // kembali ke lebar awal
+    sp.addEventListener('keydown', e => {
+      const step = e.shiftKey ? 60 : 20;
+      if (e.key === 'ArrowLeft') setWidth(name, width(name) - step);
+      else if (e.key === 'ArrowRight') setWidth(name, width(name) + step);
+      else if (e.key === 'Home') setWidth(name, MIN[name]);
+      else return;
+      e.preventDefault(); sync(); save();
+    });
+    sync();
+  });
+  const saved = read();
+  if (saved.chat) setWidth('chat', saved.chat);
+  if (saved.outline) setWidth('outline', saved.outline);
+  // Kalau jendela dikecilkan, panel tengah dan kiri ikut menyempit supaya editor tetap muat.
+  addEventListener('resize', () => { setWidth('chat', width('chat')); setWidth('outline', width('outline')); });
+  // Hapus semua data juga menghapus lebar panel yang tersimpan.
+
   window.UI = { vt, pulse, reduced, closeMenus, hideTip, consent, SITE };
 })();

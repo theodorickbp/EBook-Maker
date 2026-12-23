@@ -387,6 +387,7 @@ async function deleteAll() {
   if (!confirm('Hapus SEMUA buku, API key, dan pilihan penyimpanan dari browser ini? Tindakan ini tidak bisa dibatalkan.')) return;
   clearTimeout(saveTimer); saveTimer = null;
   try { await api('/api/data', 'DELETE'); } catch (e) { return alert(e.message); }
+  try { localStorage.removeItem('bk_layout'); } catch {}
   location.reload();
 }
 $('#deleteAllMenu').onclick = deleteAll;

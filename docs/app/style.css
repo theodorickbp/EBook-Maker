@@ -60,7 +60,15 @@ header { display: flex; gap: 6px; align-items: center; padding: 8px 16px; backgr
 .tip[data-show] { opacity: 1; transform: none; transition-duration: var(--t-press); }
 
 /* ---------- Layout utama ---------- */
-main { flex: 1; display: grid; grid-template-columns: 340px 250px minmax(0, 1fr); min-height: 0; }
+main { --w-chat: 340px; --w-outline: 250px; flex: 1; display: grid; grid-template-columns: var(--w-chat) 8px var(--w-outline) 8px minmax(0, 1fr); min-height: 0; }
+/* pembatas yang bisa digeser */
+.splitter { position: relative; cursor: col-resize; touch-action: none; background: var(--line); }
+.splitter::after { content: ""; position: absolute; inset: 0 -4px; } /* area sentuh lebih lebar dari garisnya */
+.splitter:hover, .splitter.drag, .splitter:focus-visible { background: var(--accent); }
+.splitter:focus-visible { outline: none; }
+body.dragging { cursor: col-resize; user-select: none; }
+body.dragging * { transition: none !important; pointer-events: none; }
+#chat, #outline { border-right: 0; }
 #chat { view-transition-name: chat; }
 #outline { view-transition-name: outline; }
 #editor { view-transition-name: editor; }
@@ -164,7 +172,6 @@ dialog h3 { font-size: 14px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-  main { grid-template-columns: 290px 200px minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   body { height: 100vh; height: 100dvh; }
@@ -173,7 +180,7 @@ dialog h3 { font-size: 14px; }
   #bookList { flex: 1; max-width: none; margin-right: 4px; }
   .icon { width: 44px; height: 44px; }
   main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
-  main > * { display: none !important; }
+  main > * { display: none !important; } /* termasuk pembatas */
   body[data-view="chat"] #chat, body[data-view="outline"] #outline, body[data-view="editor"] #editor { display: flex !important; flex-direction: column; min-height: 0; border: 0; }
   #editor { padding: 12px; }
   #coverView { flex-wrap: nowrap; flex-direction: column; align-items: center; gap: 18px; }

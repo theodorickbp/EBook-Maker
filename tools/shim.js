@@ -20,7 +20,7 @@ const BKStore = (() => {
   // Versi lama menyimpan key di localStorage tanpa bertanya. Pindahkan ke penyimpanan sementara.
   if (load('bk_consent', null) === null) { const old = load('bk_config', {}).apiKey; if (old) { writeKey(''); sset(old); } }
 
-  const wipe = () => { ['bk_books', 'bk_config', 'bk_consent'].forEach(k => localStorage.removeItem(k)); sset(''); };
+  const wipe = () => { ['bk_books', 'bk_config', 'bk_consent', 'bk_layout'].forEach(k => localStorage.removeItem(k)); sset(''); };
   return { load, store, readKey, writeKey, wipe, defaultModel: 'gemini-3.8-flash' };
 })();
 window.BKStore = BKStore;
